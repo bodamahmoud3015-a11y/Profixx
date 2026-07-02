@@ -70,13 +70,14 @@ class ServiceRequestResponseModel {
     this.data,
   });
 
-  factory ServiceRequestResponseModel.fromJson(Map<String, dynamic> json) {
+  factory ServiceRequestResponseModel.fromHttp(
+    int httpStatusCode,
+    Map<String, dynamic> json,
+  ) {
     return ServiceRequestResponseModel(
-      status: json['status'] is int
-          ? json['status']
-          : int.tryParse(json['status']?.toString() ?? '') ?? 0,
+      status: httpStatusCode,
       message: json['message']?.toString() ?? '',
-      data: json['data'] is Map<String, dynamic> ? json['data'] : null,
+      data: json,
     );
   }
 

@@ -98,7 +98,12 @@ class ServiceRequestApi {
     print('[Api] → ${response.statusCode} | ${response.body}');
 
     if (response.statusCode == 200 || response.statusCode == 201) {
-      return ServiceRequestResponseModel.fromJson(jsonDecode(response.body));
+      final decoded = jsonDecode(response.body);
+
+      return ServiceRequestResponseModel.fromHttp(
+        response.statusCode,
+        decoded is Map<String, dynamic> ? decoded : {},
+      );
     }
 
     if (!withImage) {

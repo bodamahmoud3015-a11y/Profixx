@@ -45,9 +45,7 @@ class GlassContainer extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Colors.white.withOpacity(
-                    opacity + 0.18,
-                  ), // glossy top-left light
+                  Colors.white.withOpacity(opacity + 0.18),
                   Colors.white.withOpacity(opacity),
                   Colors.white.withOpacity(opacity - 0.08),
                 ],

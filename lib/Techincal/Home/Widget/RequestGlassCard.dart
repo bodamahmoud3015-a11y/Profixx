@@ -154,7 +154,7 @@ class RequestGlassCard extends StatelessWidget {
           ],
           const SizedBox(height: 22),
 
-          _buildActions(status.label),
+          _buildActions(context, status.label),
         ],
       ),
     );
@@ -167,7 +167,23 @@ class RequestGlassCard extends StatelessWidget {
     child: const Icon(Icons.build, color: Color(0xFF0B3D91)),
   );
 
-  Widget _buildActions(String statusLabel) {
+  Widget _buildActions(BuildContext context, String statusLabel) {
+    if (request.status == RequestStatus.noTechnicianAvailable) {
+      return _ActionButton(
+        label: 'Complete',
+        color: Colors.grey,
+        fullWidth: true,
+        onTap: () {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('مفيش تكنيكال متعين على الطلب ده'),
+              backgroundColor: Color(0xFFB00020),
+            ),
+          );
+        },
+      );
+    }
+
     if (statusLabel == 'New') {
       return _ActionButton(
         label: 'Complete',

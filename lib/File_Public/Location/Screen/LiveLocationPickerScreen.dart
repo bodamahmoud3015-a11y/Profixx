@@ -145,15 +145,6 @@ class _LiveLocationPickerScreenState extends State<LiveLocationPickerScreen>
     }
   }
 
-  void _confirmLocation() {
-    if (_pickedLocation == null) return;
-    widget.onLocationConfirmed?.call(
-      _pickedLocation!.latitude,
-      _pickedLocation!.longitude,
-    );
-    Navigator.of(context).pop(_pickedLocation);
-  }
-
   void _goToMyLocation() {
     if (_currentGpsLocation != null) {
       _mapController.move(_currentGpsLocation!, 16);
@@ -330,7 +321,6 @@ class _LiveLocationPickerScreenState extends State<LiveLocationPickerScreen>
                   ),
                 ),
               ),
-              // Placeholder for symmetry
               const SizedBox(width: 40),
             ],
           ),
@@ -374,7 +364,6 @@ class _LiveLocationPickerScreenState extends State<LiveLocationPickerScreen>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // ── Instruction ──
                 Row(
                   children: const [
                     Icon(
@@ -432,55 +421,6 @@ class _LiveLocationPickerScreenState extends State<LiveLocationPickerScreen>
                       ],
                     ),
                   ),
-
-                const SizedBox(height: 14),
-
-                SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: ElevatedButton(
-                    style:
-                        ElevatedButton.styleFrom(
-                          backgroundColor: Palette.signal,
-                          elevation: 0,
-                          shadowColor: Colors.transparent,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                        ).copyWith(
-                          backgroundColor: WidgetStateProperty.resolveWith((
-                            states,
-                          ) {
-                            if (states.contains(WidgetState.disabled))
-                              return Palette.signal.withOpacity(0.35);
-                            return Palette.signal;
-                          }),
-                        ),
-                    onPressed: _pickedLocation != null
-                        ? _confirmLocation
-                        : null,
-                    child: const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.check_rounded,
-                          color: Colors.white,
-                          size: 20,
-                        ),
-                        SizedBox(width: 8),
-                        Text(
-                          '',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                            letterSpacing: -0.2,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
               ],
             ),
           ),
