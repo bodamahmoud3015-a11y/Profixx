@@ -4,8 +4,12 @@ class ServiceRequestModel {
   final String description;
   final String status;
   final String? technicianId;
+  final String? technicianName;
+  final String? technicianPhone;
   final String image;
   final String priority;
+  final String? customerName;
+  final String? customerPhone;
   final String? scheduledDate;
 
   ServiceRequestModel({
@@ -14,8 +18,12 @@ class ServiceRequestModel {
     required this.description,
     required this.status,
     required this.technicianId,
+    this.technicianName,
+    this.technicianPhone,
     required this.image,
     required this.priority,
+    this.customerName,
+    this.customerPhone,
     this.scheduledDate,
   });
 
@@ -26,8 +34,12 @@ class ServiceRequestModel {
       description: json['description'] ?? '',
       status: json['status']?.toString() ?? '',
       technicianId: json['technicianId'],
+      technicianName: json['technicanName'] ?? json['technicianName'],
+      technicianPhone: json['technicanPhone'] ?? json['technicianPhone'],
       image: json['image'] ?? '',
       priority: json['priority'] ?? '',
+      customerName: json['customerName'],
+      customerPhone: json['customerPhone'],
       scheduledDate: json['scheduledDate'],
     );
   }
@@ -38,8 +50,12 @@ class ServiceRequestModel {
     'description': description,
     'status': status,
     'technicianId': technicianId,
+    'technicanName': technicianName,
+    'technicanPhone': technicianPhone,
     'image': image,
     'priority': priority,
+    'customerName': customerName,
+    'customerPhone': customerPhone,
     'scheduledDate': scheduledDate,
   };
 }

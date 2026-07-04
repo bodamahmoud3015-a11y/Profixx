@@ -270,7 +270,9 @@ class _HomeScreenState extends State<HomeScreen> {
       itemBuilder: (context, index) {
         final request = items[index];
         return RequestGlassCard(
+          key: ValueKey(request.id),
           request: request,
+          index: index,
           onAccept: _selectedTab == _Tab.newR
               ? () => _acceptRequest(request)
               : null,

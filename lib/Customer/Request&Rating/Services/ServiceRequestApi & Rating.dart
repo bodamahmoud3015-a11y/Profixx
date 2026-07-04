@@ -119,12 +119,26 @@ class ServiceRequestApi {
           )
           .timeout(const Duration(seconds: 20));
 
+      // ✅ اطبع الاستجابة الحقيقية من السيرفر عشان تشوف سبب الـ 403 الفعلي
+      print('STATUS: ${response.statusCode}');
+      print('BODY: ${response.body}');
+
       if (response.statusCode == 200 || response.statusCode == 201) {
         return ApiResult.success(true);
       }
 
       if (response.statusCode == 401) {
         return ApiResult.failure('End of session, please log in again');
+      }
+
+      if (response.statusCode == 403) {
+        // ✅ حاول تقرأ رسالة السيرفر لو فيه واحدة (بتبقى غالبًا JSON فيه "message" أو "title")
+        String serverMsg = 'مسموحش ليك تعمل الأكشن ده';
+        try {
+          final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+          serverMsg = decoded['message'] ?? decoded['title'] ?? serverMsg;
+        } catch (_) {}
+        return ApiResult.failure('Forbidden: $serverMsg');
       }
 
       return ApiResult.failure(
